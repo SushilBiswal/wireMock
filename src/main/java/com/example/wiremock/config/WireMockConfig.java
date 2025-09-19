@@ -15,14 +15,12 @@ public class WireMockConfig {
                         .port(8089)
         );
 
-        // Define catch-all stub first
         wireMockServer.stubFor(get(urlMatching("/employee/.*"))
                 .willReturn(aResponse()
                         .withHeader("Content-Type", "application/json")
                         .withStatus(404)
                         .withBody("{\"error\": \"Employee not found\"}")));
 
-        // Define specific stubs after catch-all
         wireMockServer.stubFor(get(urlEqualTo("/employee/1"))
                 .willReturn(aResponse()
                         .withHeader("Content-Type", "application/json")
